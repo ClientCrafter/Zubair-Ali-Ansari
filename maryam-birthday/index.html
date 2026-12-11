@@ -56,7 +56,7 @@ footer{padding:24px;text-align:center;color:#a9788e;font-size:.8rem}
   <div class="eyebrow">A little something, just for you</div>
   <h1>Happy Birthday<br>Maryam!</h1>
   <p class="sub">Today deserves a little extra sparkle… because it's your day. ✨</p>
-  <button class="btn" onclick="celebrate();document.getElementById('more').scrollIntoView({behavior:'smooth'})">Open your surprise 🎁</button>
+  <button class="btn" onclick="startSurprise()">Open your surprise 🎁</button>
  </div>
  <a class="scroll" href="#more">There's more for you <span>↓</span></a>
 </section>
@@ -65,7 +65,7 @@ footer{padding:24px;text-align:center;color:#a9788e;font-size:.8rem}
   <div class="eyebrow">A tiny birthday package</div>
   <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open the gift" onclick="openGift()">🎁</div>
   <h2>A little note<br>from me to you</h2>
-  <p class="sub">Tap the gift. I promise it's not another boring birthday paragraph. 🤭</p>
+  <p class="sub" id="giftHint">Your little surprise is waiting… 💗</p>
   <div id="giftMessage" class="hidden">
    <p class="note reveal">“They say angels fall from heaven…<br>but I think one of them landed on Earth and became my sweetest friend.”</p>
    <p class="message reveal">Maryam, you have such a kind heart. Thank you for being there, for standing up for me, and for making sure I never feel alone when things get tough. Your support means more than I probably say. And just so you know, <strong>I've got your back too</strong> — always. 💞</p>
@@ -97,7 +97,8 @@ const colors=['#ff8fb5','#ffd166','#b9a0ed','#91d9ce','#ffb36b'];
 function floatBalloons(count=16){const layer=document.getElementById('balloons');for(let i=0;i<count;i++){const b=document.createElement('i');b.className='balloon';b.style.left=Math.random()*100+'%';b.style.background=colors[Math.floor(Math.random()*colors.length)];b.style.animationDuration=(7+Math.random()*7)+'s';b.style.animationDelay=(Math.random()*2)+'s';b.style.setProperty('--drift',(Math.random()*120-60)+'px');layer.appendChild(b);setTimeout(()=>b.remove(),16000)}}
 function confetti(count=90){for(let i=0;i<count;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'%';c.style.background=colors[Math.floor(Math.random()*colors.length)];c.style.animationDelay=Math.random()*1.3+'s';c.style.animationDuration=(2.5+Math.random()*2)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5500)}}
 function celebrate(){floatBalloons(24);confetti(100)}
-function openGift(){const m=document.getElementById('giftMessage');m.classList.remove('hidden');m.classList.add('reveal');document.getElementById('gift').textContent='💝';celebrate()}
+function openGift(){const m=document.getElementById('giftMessage');if(!m.classList.contains('hidden'))return;m.classList.remove('hidden');m.classList.add('reveal');document.getElementById('gift').textContent='💝';document.getElementById('giftHint').textContent='A little love, just for you. 💗';celebrate()}
+function startSurprise(){celebrate();document.getElementById('more').scrollIntoView({behavior:'smooth'});setTimeout(openGift,1000)}
 document.getElementById('gift').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
 function finale(){document.getElementById('final').classList.remove('hidden');celebrate();floatBalloons(30)}
 floatBalloons(10);setInterval(()=>floatBalloons(4),5000);
