@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#fff0f5" />
+<title>Happy Birthday Maryam 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff6f9f;--deep:#d83f79;--ink:#54283f;--cream:#fff8f7;--lav:#f3eaff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+section{min-height:100svh;position:relative;display:flex;align-items:center;justify-content:center;padding:72px 22px;overflow:hidden}
+.hero{background:radial-gradient(circle at 50% 30%,#fff 0,#ffe4ef 45%,#f7eaff 100%);text-align:center}
+.wrap{width:min(720px,100%);position:relative;z-index:2}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:#b45b83}
+h1,h2{font-family:'Playfair Display',serif;margin:12px 0;color:#8e315d}
+h1{font-size:clamp(3rem,10vw,6.4rem);line-height:.98}
+h2{font-size:clamp(2.2rem,7vw,4rem);line-height:1.06}
+.sub{font-size:1.05rem;color:#80536a;line-height:1.7}
+.heart{font-size:clamp(3rem,10vw,5.5rem);display:inline-block;filter:drop-shadow(0 8px 15px #f3a4c0);animation:heartbeat 1.25s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.17)}28%{transform:scale(1)}42%{transform:scale(1.12)}56%{transform:scale(1)}}
+.btn{border:0;border-radius:999px;padding:15px 24px;background:linear-gradient(135deg,#ff83ac,#e44e88);color:white;font-weight:700;font-size:1rem;box-shadow:0 12px 28px #e77ba955;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 32px #e77ba977}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:#a64d76;font-size:.85rem;animation:bob 1.5s infinite;text-decoration:none}
+.scroll span{display:block;font-size:1.6rem;margin-top:3px}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+.card{background:#ffffffd9;border:1px solid #fff;box-shadow:0 24px 70px #b94c7920;border-radius:30px;padding:clamp(26px,6vw,52px);backdrop-filter:blur(10px)}
+.message{font-size:clamp(1.08rem,3vw,1.3rem);line-height:1.9;color:#71475c}
+.message strong{color:#c4477a}
+.gift{font-size:4.4rem;display:inline-block;cursor:pointer;animation:wiggle 2s infinite;filter:drop-shadow(0 12px 14px #d9799a55)}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(5deg)}}
+.hidden{display:none!important}
+.reveal{animation:pop .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(25px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+.note{font-family:'Playfair Display',serif;font-size:clamp(1.35rem,4vw,2rem);line-height:1.55;color:#8e315d}
+.balloons{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.balloon{position:absolute;bottom:-120px;width:38px;height:50px;border-radius:50% 50% 46% 46%;opacity:.85;animation:floatUp linear forwards}
+.balloon:after{content:"";position:absolute;width:1px;height:44px;background:#bd8a9e;left:50%;top:49px}
+@keyframes floatUp{to{transform:translateY(-115vh) translateX(var(--drift));opacity:.1}}
+.confetti{position:fixed;top:-20px;width:8px;height:13px;z-index:8;pointer-events:none;animation:fall 3.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.spark{position:absolute;color:#f4a0bd;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{transform:scale(.5) rotate(45deg);opacity:.3}}
+footer{padding:24px;text-align:center;color:#a9788e;font-size:.8rem}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="balloons" id="balloons"></div>
+<section class="hero" id="top">
+ <span class="spark" style="top:15%;left:12%;font-size:2rem">✦</span><span class="spark" style="top:24%;right:13%;font-size:1.5rem">✧</span>
+ <div class="wrap">
+  <div class="heart">💗</div>
+  <div class="eyebrow">A little something, just for you</div>
+  <h1>Happy Birthday<br>Maryam!</h1>
+  <p class="sub">Today deserves a little extra sparkle… because it's your day. ✨</p>
+  <button class="btn" onclick="celebrate();document.getElementById('more').scrollIntoView({behavior:'smooth'})">Open your surprise 🎁</button>
+ </div>
+ <a class="scroll" href="#more">There's more for you <span>↓</span></a>
+</section>
+<section id="more" style="background:linear-gradient(160deg,#fff8f7,#f8eafa)">
+ <div class="wrap card" style="text-align:center">
+  <div class="eyebrow">A tiny birthday package</div>
+  <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open the gift" onclick="openGift()">🎁</div>
+  <h2>A little note<br>from me to you</h2>
+  <p class="sub">Tap the gift. I promise it's not another boring birthday paragraph. 🤭</p>
+  <div id="giftMessage" class="hidden">
+   <p class="note reveal">“They say angels fall from heaven…<br>but I think one of them landed on Earth and became my sweetest friend.”</p>
+   <p class="message reveal">Maryam, you have such a kind heart. Thank you for being there, for standing up for me, and for making sure I never feel alone when things get tough. Your support means more than I probably say. And just so you know, <strong>I've got your back too</strong> — always. 💞</p>
+   <p class="message reveal">I'm genuinely lucky to have a friend like you. Never stop being the lovely, strong and wonderfully chaotic person you are. 🌷</p>
+  </div>
+  <a class="scroll" href="#fun" style="position:relative;bottom:auto;left:auto;transform:none;display:inline-block;margin-top:24px">Psst… one more thing <span>↓</span></a>
+ </div>
+</section>
+<section id="fun" style="background:radial-gradient(circle at 50% 25%,#fff,#ffe7f0 65%,#f3eaff)">
+ <div class="wrap card" style="text-align:center">
+  <div style="font-size:3rem">🥹💗😂</div>
+  <div class="eyebrow">A very important birthday announcement</div>
+  <h2>You're one of a kind.</h2>
+  <p class="message">You're sweet, thoughtful, supportive, and honestly one of the best people to have in my corner.</p>
+  <p class="note">…but you're also SO ANNOYING sometimes. 😭</p>
+  <p class="message">And somehow, that's part of your charm. Don't let this compliment get to your head. 🙄😂</p>
+  <button class="btn" onclick="finale()">One last birthday wish 💌</button>
+  <div id="final" class="hidden reveal">
+   <h2 style="margin-top:28px">HAPPY BIRTHDAY,<br>MARYAM! 🎂</h2>
+   <p class="message">May this year bring you the same kindness, happiness and love that you give to everyone around you. Keep shining, keep smiling, and keep being you. You deserve all the beautiful things. 💐</p>
+   <div style="font-size:2.5rem">🎈🎈🎈</div>
+   <p class="sub">Lots of love & friendship — always. 💗</p>
+  </div>
+ </div>
+</section>
+<footer>Made with a little extra love, just for Maryam. 💗</footer>
+<script>
+const colors=['#ff8fb5','#ffd166','#b9a0ed','#91d9ce','#ffb36b'];
+function floatBalloons(count=16){const layer=document.getElementById('balloons');for(let i=0;i<count;i++){const b=document.createElement('i');b.className='balloon';b.style.left=Math.random()*100+'%';b.style.background=colors[Math.floor(Math.random()*colors.length)];b.style.animationDuration=(7+Math.random()*7)+'s';b.style.animationDelay=(Math.random()*2)+'s';b.style.setProperty('--drift',(Math.random()*120-60)+'px');layer.appendChild(b);setTimeout(()=>b.remove(),16000)}}
+function confetti(count=90){for(let i=0;i<count;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'%';c.style.background=colors[Math.floor(Math.random()*colors.length)];c.style.animationDelay=Math.random()*1.3+'s';c.style.animationDuration=(2.5+Math.random()*2)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5500)}}
+function celebrate(){floatBalloons(24);confetti(100)}
+function openGift(){const m=document.getElementById('giftMessage');m.classList.remove('hidden');m.classList.add('reveal');document.getElementById('gift').textContent='💝';celebrate()}
+document.getElementById('gift').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
+function finale(){document.getElementById('final').classList.remove('hidden');celebrate();floatBalloons(30)}
+floatBalloons(10);setInterval(()=>floatBalloons(4),5000);
+</script>
+</body>
+</html>
