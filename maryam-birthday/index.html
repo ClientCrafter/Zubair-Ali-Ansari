@@ -62,6 +62,7 @@ footer{padding:24px;text-align:center;color:#a9788e;font-size:.8rem}
 .wheel-label:nth-child(6){transform:rotate(330deg) translateY(-116px) rotate(-330deg)}
 .wheel-center{position:absolute;z-index:2;left:50%;top:50%;width:66px;height:66px;transform:translate(-50%,-50%);border:5px solid white;border-radius:50%;background:#e85d91;color:#fff;display:grid;place-items:center;font-size:1.5rem;box-shadow:0 4px 12px #9b456c44}
 .wheel-pointer{position:absolute;z-index:4;left:50%;top:-12px;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:36px solid #a63b6a;filter:drop-shadow(0 3px 2px #63334b44)}
+.jhumka-pair{width:43px;height:28px;vertical-align:middle;display:inline-block;filter:drop-shadow(0 2px 2px #71808b55)}.spin-result .jhumka-pair{width:68px;height:42px;margin:0 4px -8px}
 .spin-result{min-height:76px;margin:18px auto 8px;padding:18px;border-radius:20px;background:#fff9;border:1px solid #fff;max-width:440px;color:#8e315d;font-family:'Playfair Display',serif;font-size:1.35rem}
 .spin-btn:disabled{opacity:.65;cursor:wait;transform:none}
 @media(max-width:420px){.wheel-label{font-size:.68rem}.wheel-label:nth-child(n){transform-origin:50% 13px}.wheel-label:nth-child(1){transform:rotate(30deg) translateY(-100px) rotate(-30deg)}.wheel-label:nth-child(2){transform:rotate(90deg) translateY(-100px) rotate(-90deg)}.wheel-label:nth-child(3){transform:rotate(150deg) translateY(-100px) rotate(-150deg)}.wheel-label:nth-child(4){transform:rotate(210deg) translateY(-100px) rotate(-210deg)}.wheel-label:nth-child(5){transform:rotate(270deg) translateY(-100px) rotate(-270deg)}.wheel-label:nth-child(6){transform:rotate(330deg) translateY(-100px) rotate(-330deg)}}
@@ -124,7 +125,7 @@ footer{padding:24px;text-align:center;color:#a9788e;font-size:.8rem}
    <div class="wheel" id="prizeWheel" aria-label="Birthday prize wheel">
     <span class="wheel-label">Watch ⌚</span>
     <span class="wheel-label">Kurti 👗</span>
-    <span class="wheel-label">Earrings 💎</span>
+    <span class="wheel-label">Earrings <svg class="jhumka-pair" viewBox="0 0 90 54" role="img" aria-label="Pair of silver jhumka earrings"><defs><linearGradient id="silverJ" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".48" stop-color="#aeb8c2"/><stop offset="1" stop-color="#eef2f5"/></linearGradient></defs><g fill="none" stroke="url(#silverJ)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 5c-6 0-8 8-2 11 5 2 9-3 6-7"/><path d="M67 5c-6 0-8 8-2 11 5 2 9-3 6-7"/><path d="M25 17v6m40-6v6"/><path d="M15 25q8-7 16 0l-2 9q-6 7-12 0z"/><path d="M59 25q8-7 16 0l-2 9q-6 7-12 0z"/><path d="M19 36l-2 4m8-4v5m8-5l2 4M63 36l-2 4m8-4v5m8-5l2 4"/></g><g fill="url(#silverJ)" stroke="#9ba6b1" stroke-width="1"><circle cx="23" cy="27" r="2.2"/><circle cx="67" cy="27" r="2.2"/><path d="M15 29q8 17 16 0z"/><path d="M59 29q8 17 16 0z"/><circle cx="23" cy="49" r="1.8"/><circle cx="67" cy="49" r="1.8"/></g></svg></span>
     <span class="wheel-label">Hand Purse 👜</span>
     <span class="wheel-label">Party 🎉</span>
     <span class="wheel-label">Nothing 😂</span>
@@ -147,6 +148,7 @@ function openGift(){const m=document.getElementById('giftMessage');if(!m.classLi
 function startSurprise(){celebrate();document.getElementById('more').scrollIntoView({behavior:'smooth'});setTimeout(openGift,1000)}
 document.getElementById('gift').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
 
+const jhumkaPair = "<svg class=\"jhumka-pair\" viewBox=\"0 0 90 54\" role=\"img\" aria-label=\"Pair of silver jhumka earrings\"><defs><linearGradient id=\"silverJ\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\".48\" stop-color=\"#aeb8c2\"/><stop offset=\"1\" stop-color=\"#eef2f5\"/></linearGradient></defs><g fill=\"none\" stroke=\"url(#silverJ)\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M23 5c-6 0-8 8-2 11 5 2 9-3 6-7\"/><path d=\"M67 5c-6 0-8 8-2 11 5 2 9-3 6-7\"/><path d=\"M25 17v6m40-6v6\"/><path d=\"M15 25q8-7 16 0l-2 9q-6 7-12 0z\"/><path d=\"M59 25q8-7 16 0l-2 9q-6 7-12 0z\"/><path d=\"M19 36l-2 4m8-4v5m8-5l2 4M63 36l-2 4m8-4v5m8-5l2 4\"/></g><g fill=\"url(#silverJ)\" stroke=\"#9ba6b1\" stroke-width=\"1\"><circle cx=\"23\" cy=\"27\" r=\"2.2\"/><circle cx=\"67\" cy=\"27\" r=\"2.2\"/><path d=\"M15 29q8 17 16 0z\"/><path d=\"M59 29q8 17 16 0z\"/><circle cx=\"23\" cy=\"49\" r=\"1.8\"/><circle cx=\"67\" cy=\"49\" r=\"1.8\"/></g></svg>";
 let wheelRotation=0, spinning=false;
 function spinGift(){
  if(spinning)return;
@@ -165,7 +167,7 @@ function spinGift(){
  wheel.style.transform='rotate('+wheelRotation+'deg)';
  setTimeout(()=>{
   wheel.classList.add('wobble');
-  result.innerHTML='YOU WON… <strong>EARRINGS! 💎✨</strong><br><span style="font:500 .95rem DM Sans,sans-serif">A little sparkle for the birthday girl! 💗</span>';
+  result.innerHTML='YOU WON… <strong>EARRINGS! '+jhumkaPair+'✨</strong><br><span style="font:500 .95rem DM Sans,sans-serif">A little sparkle for the birthday girl! 💗</span>';
   celebrate();
   button.disabled=false;
   button.textContent='Spin Again? 🎡';
